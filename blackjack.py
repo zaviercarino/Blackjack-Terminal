@@ -46,7 +46,7 @@ running = True
 while running:
     continuegame = input("Hit or stand? (H/S)")
     playersum = player.flipCards()
-    dealersum = player.flipCards()
+    dealersum = dealer.flipCards()
 
     if continuegame.lower() == "h":
         player.addCard()
@@ -63,11 +63,17 @@ while running:
         else:
             continue
     else:
-        dealersum = dealer.flipCards()
-        print(dealersum)
+        while dealersum < 17:
+            dealer.addCard()
+            dealersum = dealer.flipCards()
+            print(dealersum)
+
         if dealersum > 21:
             print(f"Player: {playersum} Dealer: {dealersum} | Game won.")
-        elif dealersum < 21 and playersum < dealersum:
-            print(f"Player: {playersum} Dealer: {dealersum} | Game lost.")
-        elif dealersum > 17 and playersum > dealersum:
+        elif playersum > dealersum:
             print(f"Player: {playersum} Dealer: {dealersum} | Game won.")
+        elif playersum < dealersum:
+            print(f"Player: {playersum} Dealer: {dealersum} | Game lost.")
+        else:
+            print(f"Player: {playersum} Dealer: {dealersum} | Game tie.")
+            break
